@@ -108,7 +108,7 @@ export async function storeArchive(
 ): Promise<StoredArchive> {
   if (bytes.length > MAX_SAVE_BYTES) {
     throw new Error(
-      `The archive is ${mib(bytes.length)}. Buzz lets a plugin save at most 16 MiB, so this version cannot archive this channel. Nothing was uploaded.`
+      `The archive is ${mib(bytes.length)}. Buzz lets a plugin save at most 16 MiB, so this version cannot back up this channel. Nothing was uploaded.`
     );
   }
   const sha256 = await sha256Hex(bytes);

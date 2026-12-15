@@ -33,9 +33,9 @@ export function formatReceiptMessage(options: PostReceiptOptions): string {
   const providers = upload.providers.map((p) => `Provider ${p}`).join(', ');
   const dataSetIds = upload.dataSetIds ?? (upload.dataSetId ? [upload.dataSetId] : []);
   return [
-    '**Filecoin Vault: channel archive saved to Filecoin**',
+    '**Filecoin Vault: channel backup saved to Filecoin**',
     '',
-    upload.network && upload.network !== 'mainnet' ? `**TEST ARCHIVE.** Stored on the ${upload.network} test network, which is not permanent storage. Do not rely on it.` : '',
+    upload.network && upload.network !== 'mainnet' ? `**TEST BACKUP.** Stored on the ${upload.network} test network, which is not permanent storage. Do not rely on it.` : '',
     `• **Root CID:** \`${upload.rootCid ?? rootCid}\``,
     `• **Piece CID:** \`${upload.pieceCid}\``,
     upload.network ? `• **Network:** ${upload.network}` : '',
@@ -50,7 +50,7 @@ export function formatReceiptMessage(options: PostReceiptOptions): string {
     '',
     upload.encrypted === false
       ? '_Not encrypted. Anyone with this receipt can read it._'
-      : '_Encrypted by filecoin-pin under the Filecoin account of the person who archived it. That account can restore it from the Filecoin Vault panel._',
+      : '_Encrypted by filecoin-pin under the Filecoin account of the person who backed it up. That account can restore it from the Filecoin Vault panel._',
   ]
     .filter(Boolean)
     .join('\n');

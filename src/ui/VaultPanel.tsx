@@ -19,7 +19,7 @@ export function createVaultChannelLauncher(ctx: Context) {
       <button
         type="button"
         aria-pressed={pressed}
-        title="Filecoin Vault: archive this channel to Filecoin"
+        title="Filecoin Vault: back up this channel to Filecoin"
         onClick={() => toggle(`buzz://vault?channel=${context.channelId}`)}
       >
         Vault
@@ -58,16 +58,16 @@ export function createVaultPanelComponent(ctx: Context) {
 
     const archive = guard(async () => {
       const session = ctx.relay?.snapshot?.()?.session as ArchiveSession | undefined;
-      if (!channelContext || !session) throw new Error('Open Filecoin Vault from a channel to archive it.');
+      if (!channelContext || !session) throw new Error('Open Filecoin Vault from a channel to back it up.');
       const { channelId } = channelContext;
       const { stored, coverage } = await archiveChannel({ host: ctx.host, session, channelId, encrypt, network, log });
       const options = { channelId, coverage, upload: stored };
       setReceipt(formatReceiptMessage(options));
       try {
         await postReceipt(ctx, options);
-        log('\nARCHIVED. The receipt is posted in the channel.\n');
+        log('\nBACKED UP. The receipt is posted in the channel.\n');
       } catch (error) {
-        log(`\nARCHIVED, but the receipt could not be posted (${error instanceof Error ? error.message : String(error)}). Copy it from the box below and keep it: Restore needs it.\n`);
+        log(`\nBACKED UP, but the receipt could not be posted (${error instanceof Error ? error.message : String(error)}). Copy it from the box below and keep it: Restore needs it.\n`);
       }
       if (network !== 'mainnet') log(`\n${MAINNET_COST_NOTE}\n`);
     });
@@ -95,7 +95,7 @@ export function createVaultPanelComponent(ctx: Context) {
       <section style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', padding: 'var(--space-panel-inset)' }}>
         {test && (
           <p role="alert">
-            <strong>TEST MODE.</strong> Archives go to the Calibration test network and are not permanent storage. Use
+            <strong>TEST MODE.</strong> Backups go to the Calibration test network and are not permanent storage. Use
             mainnet for anything you want to keep. This turns off when Buzz restarts.{' '}
             <button type="button" disabled={busy} onClick={() => setTest((testNetwork = false))}>
               Switch to mainnet
@@ -115,7 +115,7 @@ export function createVaultPanelComponent(ctx: Context) {
           Public: anyone with the receipt can read it, with no login. This cannot be undone.
         </label>
         <button type="button" disabled={busy || !channelContext} onClick={archive}>
-          Archive{channelContext ? ` #${channelContext.channelName}` : ''}
+          Back up{channelContext ? ` #${channelContext.channelName}` : ''}
         </button>
         <label htmlFor="vault-receipt">Receipt to restore</label>
         <textarea

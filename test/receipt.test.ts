@@ -109,9 +109,9 @@ describe('receipt module', () => {
 
   it('marks a test network receipt as a test archive, and still parses it', () => {
     const options = { channelId: 'ch_test_123', coverage: mockCoverage };
-    expect(formatReceiptMessage({ ...options, upload: stored })).not.toContain('TEST ARCHIVE');
+    expect(formatReceiptMessage({ ...options, upload: stored })).not.toContain('TEST BACKUP');
     const test = formatReceiptMessage({ ...options, upload: { ...stored, network: 'calibration' } });
-    expect(test).toContain('**TEST ARCHIVE.** Stored on the calibration test network, which is not permanent storage. Do not rely on it.');
+    expect(test).toContain('**TEST BACKUP.** Stored on the calibration test network, which is not permanent storage. Do not rely on it.');
     expect(parseReceiptMessage(test)).toMatchObject({ rootCid: stored.rootCid, network: 'calibration' });
   });
 

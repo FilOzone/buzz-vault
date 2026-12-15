@@ -12,13 +12,13 @@ import { loadSession } from './connect.js';
 export function createVaultArchiveTool(host?: Host): AddedTool {
   return {
     name: 'vault_archive',
-    description: 'Archive community channel messages and attachments to Filecoin onchain storage with local encryption.',
+    description: 'Back up community channel messages and attachments to Filecoin onchain storage with local encryption.',
     inputSchema: {
       type: 'object',
       properties: {
         channelId: {
           type: 'string',
-          description: 'The channel ID to archive. Defaults to the current conversation channel.',
+          description: 'The channel ID to back up. Defaults to the current conversation channel.',
         },
         encryptionKeyHex: {
           type: 'string',
@@ -111,7 +111,7 @@ export function createVaultArchiveTool(host?: Host): AddedTool {
         tags: [['h', channelId]],
       });
 
-      return `Channel ${channelId} successfully archived to Filecoin!\nPiece CID: ${uploadResult.pieceCid}\nData Set ID: ${uploadResult.dataSetId ?? 'pending'}\nEvents: ${exportResult.coverage.eventCount}\nAttachments: ${exportResult.coverage.attachmentCount}\nReceipt posted to channel.`;
+      return `Channel ${channelId} successfully backed up to Filecoin!\nPiece CID: ${uploadResult.pieceCid}\nData Set ID: ${uploadResult.dataSetId ?? 'pending'}\nEvents: ${exportResult.coverage.eventCount}\nAttachments: ${exportResult.coverage.attachmentCount}\nReceipt posted to channel.`;
     },
   };
 }
