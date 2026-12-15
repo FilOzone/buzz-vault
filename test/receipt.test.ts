@@ -135,6 +135,6 @@ describe('receipt module', () => {
   });
 
   it('rejects text that is not a receipt', () => {
-    expect(() => parseReceiptMessage('hello')).toThrow(/not a Filecoin Vault receipt/);
+    expect(() => parseReceiptMessage('hello')).toThrow(/not a Buzz Vault receipt/);
   });
 });

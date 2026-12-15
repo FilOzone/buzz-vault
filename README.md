@@ -6,14 +6,14 @@ Buzz Vault is a desktop plugin for [Buzz](https://github.com/block/buzz) (Block�
 
 ---
 
-## Filecoin Vault: what this build does
+## Buzz Vault: what this build does
 
-The plugin that builds from this branch is **Filecoin Vault**. It keeps no keys and talks to no storage provider itself: it hands one archive file to the `filecoin-pin` CLI, which encrypts and uploads it under your own saved login.
+The plugin that builds from this branch is **Buzz Vault**. It keeps no keys and talks to no storage provider itself: it hands one archive file to the `filecoin-pin` CLI, which encrypts and uploads it under your own saved login.
 
 1. Open a channel, press **Vault** in its header, then **Back up**.
 2. The plugin checks `filecoin-pin` is installed and logged in on the build's network, exports the channel's signed messages and attachments into one CAR file, and runs `filecoin-pin add --encrypt` on it, or `filecoin-pin import` if you chose Public.
 3. It posts a receipt in the channel: root CID, piece CID, data set IDs, providers and the archive's SHA-256.
-4. To restore, paste a receipt into the panel and press **Restore**. It runs `filecoin-pin get` and saves the result under `~/filecoin-vault-restores`: the decrypted archive, checked against the receipt's SHA-256, or a public archive's files, checked against the receipt's root CID.
+4. To restore, paste a receipt into the panel and press **Restore**. It runs `filecoin-pin get` and saves the result under `~/buzz-vault-restores`: the decrypted archive, checked against the receipt's SHA-256, or a public archive's files, checked against the receipt's root CID.
 
 Requirements: Buzz 1.0 or later, and `filecoin-pin` 3.0 or later on your PATH, logged in with `filecoin-pin login --scopes createDataSet,addPieces,encrypt`.
 
@@ -89,7 +89,7 @@ The seal records what the agent said, not what it did. It omits tool calls, file
 ### Reading a seal
 
 - **`vault_turn_get` agent tool:** takes a piece CID (and an optional URL when the seal is not in this device's index), fetches the piece, checks that `Piece.calculate` over the bytes matches the CID, verifies every signature, and returns the transcript.
-- **Web viewer:** "Open result" links to `https://sgtpooki.github.io/buzz-plugin-filecoin-vault/viewer.html?piece=<piece CID>&src=<provider URL>`. The page fetches the CAR, unpacks it, and verifies every id and signature in the browser. It is built from `src/viewer.ts` by `pnpm build:viewer` into `docs/viewer.js`, with no CDN imports (an earlier esm.sh version never finished loading in Chrome). It does not recompute the piece CID ([#8](https://github.com/SgtPooki/buzz-plugin-filecoin-vault/issues/8)).
+- **Web viewer:** "Open result" links to `https://filozone.github.io/buzz-vault/viewer.html?piece=<piece CID>&src=<provider URL>`. The page fetches the CAR, unpacks it, and verifies every id and signature in the browser. It is built from `src/viewer.ts` by `pnpm build:viewer` into `docs/viewer.js`, with no CDN imports (an earlier esm.sh version never finished loading in Chrome). It does not recompute the piece CID ([#8](https://github.com/FilOzone/buzz-vault/issues/8)).
 
 ---
 
@@ -121,7 +121,7 @@ flowchart TD
 ## Project Structure
 
 ```text
-buzz-plugin-filecoin-vault/
+buzz-vault/
 ├── manifest.json            # Buzz plugin manifest declaring host capabilities (incl. dynamicUploads)
 ├── src/
 │   ├── index.tsx            # Plugin entry point (settings card, panel, agent tools, turn seal watcher)
@@ -176,7 +176,7 @@ buzzodz plugin install dist
 buzzodz plugin list
 ```
 
-Verify that `sgtpooki.filecoin-vault` is listed as `enabled (external)`.
+Verify that `filozone.buzz-vault` is listed as `enabled (external)`.
 
 ### 3. Connect to Filecoin Calibration
 
@@ -244,14 +244,14 @@ Runs the 58-test vitest suite covering:
 
 ## Known Limits
 
-- [#4](https://github.com/SgtPooki/buzz-plugin-filecoin-vault/issues/4) No feedback while a turn is being sealed.
-- [#5](https://github.com/SgtPooki/buzz-plugin-filecoin-vault/issues/5) Turns of remote agents are never sealed; only local agent turns are.
-- [#6](https://github.com/SgtPooki/buzz-plugin-filecoin-vault/issues/6) The seal omits what the agent did, only what it said.
-- [#7](https://github.com/SgtPooki/buzz-plugin-filecoin-vault/issues/7) The seal receipt is a plain chat message.
-- [#8](https://github.com/SgtPooki/buzz-plugin-filecoin-vault/issues/8) The web viewer does not verify the piece CID.
-- [#9](https://github.com/SgtPooki/buzz-plugin-filecoin-vault/issues/9) Channel attachments are not archived, only referenced.
-- [#10](https://github.com/SgtPooki/buzz-plugin-filecoin-vault/issues/10) Attachments are not kept reachable when the media host fails.
-- [#11](https://github.com/SgtPooki/buzz-plugin-filecoin-vault/issues/11) An agent's memory is not backed up or restorable across machines.
+- [#4](https://github.com/FilOzone/buzz-vault/issues/4) No feedback while a turn is being sealed.
+- [#5](https://github.com/FilOzone/buzz-vault/issues/5) Turns of remote agents are never sealed; only local agent turns are.
+- [#6](https://github.com/FilOzone/buzz-vault/issues/6) The seal omits what the agent did, only what it said.
+- [#7](https://github.com/FilOzone/buzz-vault/issues/7) The seal receipt is a plain chat message.
+- [#8](https://github.com/FilOzone/buzz-vault/issues/8) The web viewer does not verify the piece CID.
+- [#9](https://github.com/FilOzone/buzz-vault/issues/9) Channel attachments are not archived, only referenced.
+- [#10](https://github.com/FilOzone/buzz-vault/issues/10) Attachments are not kept reachable when the media host fails.
+- [#11](https://github.com/FilOzone/buzz-vault/issues/11) An agent's memory is not backed up or restorable across machines.
 
 ---
 

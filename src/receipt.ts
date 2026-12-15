@@ -33,7 +33,7 @@ export function formatReceiptMessage(options: PostReceiptOptions): string {
   const providers = upload.providers.map((p) => `Provider ${p}`).join(', ');
   const dataSetIds = upload.dataSetIds ?? (upload.dataSetId ? [upload.dataSetId] : []);
   return [
-    '**Filecoin Vault: channel backup saved to Filecoin**',
+    '**Buzz Vault: channel backup saved to Filecoin**',
     '',
     upload.network && upload.network !== 'mainnet' ? `**TEST BACKUP.** Stored on the ${upload.network} test network, which is not permanent storage. Do not rely on it.` : '',
     `• **Root CID:** \`${upload.rootCid ?? rootCid}\``,
@@ -50,7 +50,7 @@ export function formatReceiptMessage(options: PostReceiptOptions): string {
     '',
     upload.encrypted === false
       ? '_Not encrypted. Anyone with this receipt can read it._'
-      : '_Encrypted by filecoin-pin under the Filecoin account of the person who backed it up. That account can restore it from the Filecoin Vault panel._',
+      : '_Encrypted by filecoin-pin under the Filecoin account of the person who backed it up. That account can restore it from the Buzz Vault panel._',
   ]
     .filter(Boolean)
     .join('\n');
@@ -62,7 +62,7 @@ export function parseReceiptMessage(text: string): { rootCid: string; sha256: st
   const sha256 = /Archive SHA-256:\W*([0-9a-f]{64})/.exec(text)?.[1];
   const network = /Network:\W*(\w+)/.exec(text)?.[1];
   if (!rootCid || !sha256 || !network) {
-    throw new Error('This is not a Filecoin Vault receipt: it needs a Root CID, a Network and an Archive SHA-256 line.');
+    throw new Error('This is not a Buzz Vault receipt: it needs a Root CID, a Network and an Archive SHA-256 line.');
   }
   // Receipts from before the Access line are all encrypted
   return { rootCid, sha256, network, encrypted: !/Access:\W*public/.test(text) };
