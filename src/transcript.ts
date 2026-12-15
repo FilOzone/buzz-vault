@@ -21,7 +21,7 @@ export function renderTranscript(events: readonly NostrEvent[], manifest: Pick<C
 <html lang="en"><head><meta charset="utf-8"><title>Channel ${esc(manifest.channelId)}</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}article{border-top:1px solid #ccc;padding:.5rem 0}time{color:#666;font-size:.85em}p{margin:.25rem 0;white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%}</style></head><body>
 <h1>Channel ${esc(manifest.channelId)}</h1>
-<p>${events.length} messages, archived ${when(Math.floor(manifest.exportedAt / 1000))} by Filecoin Vault. Each message is stored with its author's signature in events.ndjson; Filecoin Vault checks them when you restore.</p>
+<p>${events.length} messages, backed up ${when(Math.floor(manifest.exportedAt / 1000))} by Filecoin Vault. Each message is stored with its author's signature in events.ndjson; Filecoin Vault checks them when you restore.</p>
 ${rows.join('\n')}
 </body></html>
 `;

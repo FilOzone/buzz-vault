@@ -1,6 +1,6 @@
 # Buzz Vault
 
-> **Encrypted, verifiable channel archiving to Filecoin Onchain Cloud for Block's Buzz desktop client.**
+> **Encrypted, verifiable channel backup to Filecoin Onchain Cloud for Block's Buzz desktop client.**
 
 Buzz Vault is a desktop plugin for [Buzz](https://github.com/block/buzz) (Block’s open-source, Nostr-based collaboration app) that lets community owners take cryptographically signed, encrypted snapshots of channel history and media attachments, preserve them across independent decentralized storage providers (SPs) on Filecoin, and audit or open them completely outside Buzz.
 
@@ -10,14 +10,14 @@ Buzz Vault is a desktop plugin for [Buzz](https://github.com/block/buzz) (Block�
 
 The plugin that builds from this branch is **Filecoin Vault**. It keeps no keys and talks to no storage provider itself: it hands one archive file to the `filecoin-pin` CLI, which encrypts and uploads it under your own saved login.
 
-1. Open a channel, press **Vault** in its header, then **Archive**.
+1. Open a channel, press **Vault** in its header, then **Back up**.
 2. The plugin checks `filecoin-pin` is installed and logged in on the build's network, exports the channel's signed messages and attachments into one CAR file, and runs `filecoin-pin add --encrypt` on it, or `filecoin-pin import` if you chose Public.
 3. It posts a receipt in the channel: root CID, piece CID, data set IDs, providers and the archive's SHA-256.
 4. To restore, paste a receipt into the panel and press **Restore**. It runs `filecoin-pin get` and saves the result under `~/filecoin-vault-restores`: the decrypted archive, checked against the receipt's SHA-256, or a public archive's files, checked against the receipt's root CID.
 
 Requirements: Buzz 1.0 or later, and `filecoin-pin` 3.0 or later on your PATH, logged in with `filecoin-pin login --scopes createDataSet,addPieces,encrypt`.
 
-Limits: Buzz lets a plugin save at most 16 MiB per file, so a channel whose archive or any one attachment is larger cannot be archived yet. The plugin stops and says so before uploading. It also stops if an attachment cannot be read, instead of leaving it out.
+Limits: Buzz lets a plugin save at most 16 MiB per file, so a channel whose archive or any one attachment is larger cannot be backed up yet. The plugin stops and says so before uploading. It also stops if an attachment cannot be read, instead of leaving it out.
 
 `pnpm build` writes the plugin to `dist/`. To load it, open Buzz **Settings → Plugins → Manage plugins → Load from folder** and choose `dist`.
 
@@ -25,7 +25,7 @@ The plugin stores on Filecoin mainnet. To try it without paying, open **Advanced
 
 Restore checks the archive against its receipt, then shows the messages in the panel and says how many carry a valid signature from their author. A Public archive comes back as a folder that holds `transcript.html`, a page you can open in a browser. An encrypted archive comes back as one archive file, so read it in the panel.
 
-`node tools/calibration-run.mjs <scratch-dir>` drives the build outside Buzz, with a fake host and channel and the real `filecoin-pin`, through one Archive and Restore on Calibration. Add `PUBLIC=1` to run the Public path.
+`node tools/calibration-run.mjs <scratch-dir>` drives the build outside Buzz, with a fake host and channel and the real `filecoin-pin`, through one Back up and Restore on Calibration. Add `PUBLIC=1` to run the Public path.
 
 ### Not in this version
 
@@ -33,7 +33,7 @@ Restore checks the archive against its receipt, then shows the messages in the p
 - **Archives or attachments over 16 MiB.** That is Buzz's per-file cap for plugins; lifting it needs a host change.
 - **Batching many archives into one transaction, or "save now" for everything pending.** `filecoin-pin add` commits one piece per run; the backup command batches but cannot read a local folder yet.
 - **Archiving around an unreadable attachment.** The archive is all or nothing, so a receipt never covers less than it says.
-- **A cost preview before Archive.** `filecoin-pin` checks the account can pay and stops with a funding link if not.
+- **A cost preview before Back up.** `filecoin-pin` checks the account can pay and stops with a funding link if not.
 - **Choosing a receipt from the channel.** Restore takes pasted receipt text.
 - **Opening a restored archive in Buzz.** Restore saves the CAR file and proves it matches; it does not import messages back.
 - **Turn Seal and the agent tools.** They relied on a patched Buzz host and are not ported to `filecoin-pin`.

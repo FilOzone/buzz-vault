@@ -36,7 +36,7 @@ describe('test network switch', () => {
 
     first.toggle().props.onChange({ target: { checked: true } });
     expect(first.toggle().props.checked).toBe(true);
-    expect(first.banner()).toBe('TEST MODE. Archives go to the Calibration test network and are not permanent storage. Use mainnet for anything you want to keep. This turns off when Buzz restarts. Switch to mainnet');
+    expect(first.banner()).toBe('TEST MODE. Backups go to the Calibration test network and are not permanent storage. Use mainnet for anything you want to keep. This turns off when Buzz restarts. Switch to mainnet');
     expect(first.all()).toContain('on Filecoin calibration');
     // Reopening the panel keeps it; nothing was saved
     expect((await panel()).toggle().props.checked).toBe(true);

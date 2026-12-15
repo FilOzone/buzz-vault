@@ -35,7 +35,7 @@ export async function archiveChannel(options: ArchiveChannelOptions): Promise<{ 
   if (tooBig.length > 0) {
     const names = tooBig.map((m) => `${m.name ?? m.sha256} (${mib(m.size!)})`).join(', ');
     throw new Error(
-      `Too big to archive: ${names}. Buzz lets a plugin save at most 16 MiB, so this version cannot archive a channel holding these attachments. Nothing was uploaded.`
+      `Too big to back up: ${names}. Buzz lets a plugin save at most 16 MiB, so this version cannot back up a channel holding these attachments. Nothing was uploaded.`
     );
   }
 
