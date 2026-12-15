@@ -10,7 +10,7 @@
   "engines": {
     "node": ">=24"
   },
-  "name": "sgtpooki.buzz-vault",
+  "name": "filozone.buzz-vault",
   "private": true,
   "scripts": {
     "build": "tsc && vite build",

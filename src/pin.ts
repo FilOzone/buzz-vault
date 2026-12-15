@@ -11,7 +11,7 @@ export const MAX_SAVE_BYTES = 16 * 1024 * 1024;
 // ponytail: prices copied from FWSS 1.7.0 mainnet on 2026-12-11 (two copies, add-pieces fees); read them from filecoin-pin if they start to drift
 export const MAINNET_COST_NOTE =
   'On mainnet this archive would cost about 0.022 USDFC in upload fees, plus storage at mainnet rates (2.5 USDFC per TiB a month, and 0.12 USDFC a month per data set).';
-export const RESTORE_DIR = '~/filecoin-vault-restores';
+export const RESTORE_DIR = '~/buzz-vault-restores';
 
 export interface StoredArchive {
   rootCid: string;
@@ -67,14 +67,14 @@ export async function preflight(host: Host, network: Network = 'mainnet'): Promi
   // 3.0 changed the encryption format: it cannot use a login or open an encrypted archive made by 2.x
   if (!(Number.parseInt(version) >= 3)) {
     throw new Error(
-      `Filecoin Vault needs filecoin-pin 3.0.0 or later, and this is ${version || 'an unknown version'}. Run \`npm install -g filecoin-pin@latest\`, then \`filecoin-pin login --scopes createDataSet,addPieces,encrypt${networkFlag}\` again, because a login from an older version cannot encrypt.`
+      `Buzz Vault needs filecoin-pin 3.0.0 or later, and this is ${version || 'an unknown version'}. Run \`npm install -g filecoin-pin@latest\`, then \`filecoin-pin login --scopes createDataSet,addPieces,encrypt${networkFlag}\` again, because a login from an older version cannot encrypt.`
     );
   }
   // filecoin-pin compares the saved login's network with --network and prints this warning itself
   const saved = /The saved login is for (\w+), but this command runs on/.exec(result.out)?.[1];
   if (saved) {
     throw new Error(
-      `Your filecoin-pin login is for ${saved}, but Filecoin Vault is set to store on ${network}. Run \`filecoin-pin login --fresh --network ${network} --scopes createDataSet,addPieces,encrypt\` in a terminal (it replaces the ${saved} login), then try again.`
+      `Your filecoin-pin login is for ${saved}, but Buzz Vault is set to store on ${network}. Run \`filecoin-pin login --fresh --network ${network} --scopes createDataSet,addPieces,encrypt\` in a terminal (it replaces the ${saved} login), then try again.`
     );
   }
   if (result.code === 0) return;
@@ -143,7 +143,7 @@ export async function restoreArchive(
   // The receipt says where the archive is, whatever the test switch is set to
   const { network } = receipt;
   if (network !== 'mainnet' && network !== 'calibration') {
-    throw new Error(`This receipt is for ${network}, and Filecoin Vault only reads mainnet and calibration.`);
+    throw new Error(`This receipt is for ${network}, and Buzz Vault only reads mainnet and calibration.`);
   }
   const { code, out } = await run(host, ['get', receipt.rootCid, '.', ...networkArgs(network)], log, RESTORE_DIR);
   const name = /^Saved to (.+)$/m.exec(out)?.[1];

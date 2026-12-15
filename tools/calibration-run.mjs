@@ -87,12 +87,12 @@ const shown = find(render(), (n) => n.props['aria-label'] === 'Restored messages
 console.log(`messages shown in the panel: ${shown}`);
 if (shown !== events.length) throw new Error('the panel did not show every restored message');
 if (isPublic) {
-  const page = await readFile(join(scratch, 'home', 'filecoin-vault-restores', name, 'transcript.html'), 'utf8');
+  const page = await readFile(join(scratch, 'home', 'buzz-vault-restores', name, 'transcript.html'), 'utf8');
   if (!page.includes('fake message 2') || !page.includes('note.txt')) throw new Error('transcript.html is missing a message or attachment');
   console.log(`transcript.html on disk: ${page.length} characters, holds every message`);
   process.exit(0);
 }
-const restored = await readFile(join(scratch, 'home', 'filecoin-vault-restores', name));
+const restored = await readFile(join(scratch, 'home', 'buzz-vault-restores', name));
 console.log(`archive handed to filecoin-pin: ${saved[0].size} bytes, sha256 ${saved[0].sha256}`);
 console.log(`restored file on disk:          ${restored.length} bytes, sha256 ${sha256(restored)}`);
 if (sha256(restored) !== saved[0].sha256) throw new Error('MISMATCH');

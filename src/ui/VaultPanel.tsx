@@ -19,7 +19,7 @@ export function createVaultChannelLauncher(ctx: Context) {
       <button
         type="button"
         aria-pressed={pressed}
-        title="Filecoin Vault: back up this channel to Filecoin"
+        title="Buzz Vault: back up this channel to Filecoin"
         onClick={() => toggle(`buzz://vault?channel=${context.channelId}`)}
       >
         Vault
@@ -58,7 +58,7 @@ export function createVaultPanelComponent(ctx: Context) {
 
     const archive = guard(async () => {
       const session = ctx.relay?.snapshot?.()?.session as ArchiveSession | undefined;
-      if (!channelContext || !session) throw new Error('Open Filecoin Vault from a channel to back it up.');
+      if (!channelContext || !session) throw new Error('Open Buzz Vault from a channel to back it up.');
       const { channelId } = channelContext;
       const { stored, coverage } = await archiveChannel({ host: ctx.host, session, channelId, encrypt, network, log });
       const options = { channelId, coverage, upload: stored };
@@ -122,7 +122,7 @@ export function createVaultPanelComponent(ctx: Context) {
           id="vault-receipt"
           rows={6}
           value={receipt}
-          placeholder="Paste a Filecoin Vault receipt from the channel"
+          placeholder="Paste a Buzz Vault receipt from the channel"
           onChange={(event) => setReceipt(event.target.value)}
         />
         <button type="button" disabled={busy || !receipt.trim()} onClick={restore}>
