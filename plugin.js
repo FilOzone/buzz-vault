@@ -10162,7 +10162,7 @@ function O_(e, t) {
 <html lang="en"><head><meta charset="utf-8"><title>Channel ${w_(t.channelId)}</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}article{border-top:1px solid #ccc;padding:.5rem 0}time{color:#666;font-size:.85em}p{margin:.25rem 0;white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%}</style></head><body>
 <h1>Channel ${w_(t.channelId)}</h1>
-<p>${e.length} messages, archived ${E_(Math.floor(t.exportedAt / 1e3))} by Filecoin Vault. Each message is stored with its author's signature in events.ndjson; Filecoin Vault checks them when you restore.</p>
+<p>${e.length} messages, backed up ${E_(Math.floor(t.exportedAt / 1e3))} by Buzz Vault. Each message is stored with its author's signature in events.ndjson; Buzz Vault checks them when you restore.</p>
 ${n.join("\n")}
 </body></html>
 `;
@@ -10404,7 +10404,7 @@ async function I_(e) {
 		return r;
 	};
 }
-var L_ = (e) => e.split("\n").filter(Boolean).map((e) => JSON.parse(e)), R_ = 16777216, z_ = "On mainnet this archive would cost about 0.022 USDFC in upload fees, plus storage at mainnet rates (2.5 USDFC per TiB a month, and 0.12 USDFC a month per data set).", B_ = "~/filecoin-vault-restores", V_ = (e) => `${(e / 1024 / 1024).toFixed(1)} MiB`;
+var L_ = (e) => e.split("\n").filter(Boolean).map((e) => JSON.parse(e)), R_ = 16777216, z_ = "On mainnet this archive would cost about 0.022 USDFC in upload fees, plus storage at mainnet rates (2.5 USDFC per TiB a month, and 0.12 USDFC a month per data set).", B_ = "~/buzz-vault-restores", V_ = (e) => `${(e / 1024 / 1024).toFixed(1)} MiB`;
 async function H_(e) {
 	let t = await crypto.subtle.digest("SHA-256", e);
 	return Array.from(new Uint8Array(t), (e) => e.toString(16).padStart(2, "0")).join("");
@@ -10439,9 +10439,9 @@ async function K_(e, t = "mainnet") {
 	} catch (e) {
 		throw Error(`Could not start filecoin-pin (${e instanceof Error ? e.message : String(e)}). Install it with \`npm install -g filecoin-pin\`, then restart Buzz.`, { cause: e });
 	}
-	if (!(Number.parseInt(i) >= 3)) throw Error(`Filecoin Vault needs filecoin-pin 3.0.0 or later, and this is ${i || "an unknown version"}. Run \`npm install -g filecoin-pin@latest\`, then \`filecoin-pin login --scopes createDataSet,addPieces,encrypt${n}\` again, because a login from an older version cannot encrypt.`);
+	if (!(Number.parseInt(i) >= 3)) throw Error(`Buzz Vault needs filecoin-pin 3.0.0 or later, and this is ${i || "an unknown version"}. Run \`npm install -g filecoin-pin@latest\`, then \`filecoin-pin login --scopes createDataSet,addPieces,encrypt${n}\` again, because a login from an older version cannot encrypt.`);
 	let a = /The saved login is for (\w+), but this command runs on/.exec(r.out)?.[1];
-	if (a) throw Error(`Your filecoin-pin login is for ${a}, but Filecoin Vault is set to store on ${t}. Run \`filecoin-pin login --fresh --network ${t} --scopes createDataSet,addPieces,encrypt\` in a terminal (it replaces the ${a} login), then try again.`);
+	if (a) throw Error(`Your filecoin-pin login is for ${a}, but Buzz Vault is set to store on ${t}. Run \`filecoin-pin login --fresh --network ${t} --scopes createDataSet,addPieces,encrypt\` in a terminal (it replaces the ${a} login), then try again.`);
 	if (r.code !== 0) throw /No credentials found/.test(r.out) ? Error(`filecoin-pin is not logged in. Run \`filecoin-pin login --scopes createDataSet,addPieces,encrypt${n}\` in a terminal, then try again.`) : Error(`filecoin-pin could not check your account on ${t}:\n${W_(r.out)}`);
 }
 function q_(e) {
@@ -10455,7 +10455,7 @@ function q_(e) {
 	};
 }
 async function J_(e, t, { encrypt: n = !0, log: r, network: i = "mainnet" } = {}) {
-	if (t.length > 16777216) throw Error(`The archive is ${V_(t.length)}. Buzz lets a plugin save at most 16 MiB, so this version cannot archive this channel. Nothing was uploaded.`);
+	if (t.length > 16777216) throw Error(`The archive is ${V_(t.length)}. Buzz lets a plugin save at most 16 MiB, so this version cannot back up this channel. Nothing was uploaded.`);
 	let a = await H_(t), o = await e.saveBytes(t, { sha256: a });
 	try {
 		let { code: t, out: s } = await G_(e, n ? [
@@ -10493,7 +10493,7 @@ async function Y_(e) {
 }
 async function X_(e, t, n) {
 	let { network: r } = t;
-	if (r !== "mainnet" && r !== "calibration") throw Error(`This receipt is for ${r}, and Filecoin Vault only reads mainnet and calibration.`);
+	if (r !== "mainnet" && r !== "calibration") throw Error(`This receipt is for ${r}, and Buzz Vault only reads mainnet and calibration.`);
 	let { code: i, out: a } = await G_(e, [
 		"get",
 		t.rootCid,
@@ -10533,7 +10533,7 @@ async function Q_(e) {
 	let o = await P_(n, r), s = j_(o), c = s.filter((e) => (e.size ?? 0) > R_);
 	if (c.length > 0) {
 		let e = c.map((e) => `${e.name ?? e.sha256} (${V_(e.size)})`).join(", ");
-		throw Error(`Too big to archive: ${e}. Buzz lets a plugin save at most 16 MiB, so this version cannot archive a channel holding these attachments. Nothing was uploaded.`);
+		throw Error(`Too big to back up: ${e}. Buzz lets a plugin save at most 16 MiB, so this version cannot back up a channel holding these attachments. Nothing was uploaded.`);
 	}
 	let l = [];
 	for (let e of s) {
@@ -10572,9 +10572,9 @@ var $_ = (e, t) => e ? (/* @__PURE__ */ new Date(e * 1e3)).toISOString().split("
 function ev(e) {
 	let { coverage: t, rootCid: n, upload: r } = e, i = r.providers.map((e) => `Provider ${e}`).join(", "), a = r.dataSetIds ?? (r.dataSetId ? [r.dataSetId] : []);
 	return [
-		"**Filecoin Vault: channel archive saved to Filecoin**",
+		"**Buzz Vault: channel backup saved to Filecoin**",
 		"",
-		r.network && r.network !== "mainnet" ? `**TEST ARCHIVE.** Stored on the ${r.network} test network, which is not permanent storage. Do not rely on it.` : "",
+		r.network && r.network !== "mainnet" ? `**TEST BACKUP.** Stored on the ${r.network} test network, which is not permanent storage. Do not rely on it.` : "",
 		`• **Root CID:** \`${r.rootCid ?? n}\``,
 		`• **Piece CID:** \`${r.pieceCid}\``,
 		r.network ? `• **Network:** ${r.network}` : "",
@@ -10587,12 +10587,12 @@ function ev(e) {
 		r.retrievalUrls && r.retrievalUrls[0] ? `• **Retrieval:** ${r.retrievalUrls[0]}` : "",
 		r.sha256 ? `• **Archive SHA-256:** \`${r.sha256}\`` : "",
 		"",
-		r.encrypted === !1 ? "_Not encrypted. Anyone with this receipt can read it._" : "_Encrypted by filecoin-pin under the Filecoin account of the person who archived it. That account can restore it from the Filecoin Vault panel._"
+		r.encrypted === !1 ? "_Not encrypted. Anyone with this receipt can read it._" : "_Encrypted by filecoin-pin under the Filecoin account of the person who backed it up. That account can restore it from the Buzz Vault panel._"
 	].filter(Boolean).join("\n");
 }
 function tv(e) {
 	let t = /Root CID:\W*(\w+)/.exec(e)?.[1], n = /Archive SHA-256:\W*([0-9a-f]{64})/.exec(e)?.[1], r = /Network:\W*(\w+)/.exec(e)?.[1];
-	if (!t || !n || !r) throw Error("This is not a Filecoin Vault receipt: it needs a Root CID, a Network and an Archive SHA-256 line.");
+	if (!t || !n || !r) throw Error("This is not a Buzz Vault receipt: it needs a Root CID, a Network and an Archive SHA-256 line.");
 	return {
 		rootCid: t,
 		sha256: n,
@@ -12347,7 +12347,7 @@ function tS(e) {
 		return /* @__PURE__ */ t.createElement("button", {
 			type: "button",
 			"aria-pressed": r,
-			title: "Filecoin Vault: archive this channel to Filecoin",
+			title: "Buzz Vault: back up this channel to Filecoin",
 			onClick: () => n(`buzz://vault?channel=${e.channelId}`)
 		}, "Vault");
 	};
@@ -12367,7 +12367,7 @@ function rS(e) {
 			}
 		}, te = ee(async () => {
 			let t = e.relay?.snapshot?.()?.session;
-			if (!n || !t) throw Error("Open Filecoin Vault from a channel to archive it.");
+			if (!n || !t) throw Error("Open Buzz Vault from a channel to back it up.");
 			let { channelId: r } = n, { stored: i, coverage: a } = await Q_({
 				host: e.host,
 				session: t,
@@ -12382,9 +12382,9 @@ function rS(e) {
 			};
 			c(ev(o));
 			try {
-				await nv(e, o), g("\nARCHIVED. The receipt is posted in the channel.\n");
+				await nv(e, o), g("\nBACKED UP. The receipt is posted in the channel.\n");
 			} catch (e) {
-				g(`\nARCHIVED, but the receipt could not be posted (${e instanceof Error ? e.message : String(e)}). Copy it from the box below and keep it: Restore needs it.\n`);
+				g(`\nBACKED UP, but the receipt could not be posted (${e instanceof Error ? e.message : String(e)}). Copy it from the box below and keep it: Restore needs it.\n`);
 			}
 			h !== "mainnet" && g(`\n${z_}\n`);
 		}), ne = ee(async () => {
@@ -12406,7 +12406,7 @@ function rS(e) {
 			flexDirection: "column",
 			gap: "var(--space-2)",
 			padding: "var(--space-panel-inset)"
-		} }, d && /* @__PURE__ */ t.createElement("p", { role: "alert" }, /* @__PURE__ */ t.createElement("strong", null, "TEST MODE."), " Archives go to the Calibration test network and are not permanent storage. Use mainnet for anything you want to keep. This turns off when Buzz restarts.", " ", /* @__PURE__ */ t.createElement("button", {
+		} }, d && /* @__PURE__ */ t.createElement("p", { role: "alert" }, /* @__PURE__ */ t.createElement("strong", null, "TEST MODE."), " Backups go to the Calibration test network and are not permanent storage. Use mainnet for anything you want to keep. This turns off when Buzz restarts.", " ", /* @__PURE__ */ t.createElement("button", {
 			type: "button",
 			disabled: r,
 			onClick: () => f(nS = !1)
@@ -12426,11 +12426,11 @@ function rS(e) {
 			type: "button",
 			disabled: r || !n,
 			onClick: te
-		}, "Archive", n ? ` #${n.channelName}` : ""), /* @__PURE__ */ t.createElement("label", { htmlFor: "vault-receipt" }, "Receipt to restore"), /* @__PURE__ */ t.createElement("textarea", {
+		}, "Back up", n ? ` #${n.channelName}` : ""), /* @__PURE__ */ t.createElement("label", { htmlFor: "vault-receipt" }, "Receipt to restore"), /* @__PURE__ */ t.createElement("textarea", {
 			id: "vault-receipt",
 			rows: 6,
 			value: s,
-			placeholder: "Paste a Filecoin Vault receipt from the channel",
+			placeholder: "Paste a Buzz Vault receipt from the channel",
 			onChange: (e) => c(e.target.value)
 		}), /* @__PURE__ */ t.createElement("button", {
 			type: "button",
@@ -12463,7 +12463,7 @@ var iS = [
 function aS(e) {
 	e.panels.register({
 		id: "buzz-vault",
-		title: "Filecoin Vault",
+		title: "Buzz Vault",
 		matches: (e) => e.startsWith("buzz://vault") || e === "vault",
 		channelPlacement: "side",
 		channelLauncher: tS(e),
