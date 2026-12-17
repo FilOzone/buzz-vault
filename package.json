@@ -10,7 +10,7 @@
   "engines": {
     "node": ">=24"
   },
-  "name": "filozone.buzz-vault",
+  "name": "filecoin.buzz-vault",
   "private": true,
   "scripts": {
     "build": "tsc && vite build",
