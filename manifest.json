@@ -1,5 +1,5 @@
 {
-  "id": "filozone.buzz-vault",
+  "id": "filecoin.buzz-vault",
   "name": "Buzz Vault",
   "apiVersion": 1,
   "description": "Archive a channel, encrypted, to Filecoin with your own filecoin-pin login, and restore it from its receipt.",
